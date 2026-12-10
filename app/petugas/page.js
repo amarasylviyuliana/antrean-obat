@@ -77,23 +77,23 @@ export default function Petugas() {
     if (!user) return undefined;
     let active = true;
     let checking = false;
-    const checkExpiredPayments = async () => {
+    const checkExpiredOrders = async () => {
       if (checking) return;
       checking = true;
       try {
         const response = await fetch('/api/admin/orders/expire', { method: 'POST' });
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Gagal memeriksa batas pembayaran.');
+        if (!response.ok) throw new Error(data.error || 'Gagal memeriksa kedaluwarsa pesanan.');
         if (active && data.autoCancelled > 0) await load();
       } catch (error) {
-        if (active) setErr(error.message || 'Gagal memeriksa batas pembayaran.');
+        if (active) setErr(error.message || 'Gagal memeriksa kedaluwarsa pesanan.');
       } finally {
         checking = false;
       }
     };
 
-    checkExpiredPayments();
-    const timer = setInterval(checkExpiredPayments, 30_000);
+    checkExpiredOrders();
+    const timer = setInterval(checkExpiredOrders, 30_000);
     return () => {
       active = false;
       clearInterval(timer);

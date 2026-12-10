@@ -29,6 +29,7 @@ Pada halaman lacak pesanan, pasien dapat membagikan tautan umum AntreObat ke kel
 
 - Ambil sendiri: `MENUNGGU_VERIFIKASI` > `DIPROSES_DIRACIK` > `SIAP_DIAMBIL` > `SELESAI`
 - Diantar: `MENUNGGU_VERIFIKASI` > `DIPROSES_DIRACIK` > `DISERAHKAN_KURIR` > `SELESAI`
+- Pesanan ambil di klinik yang masih `MENUNGGU_VERIFIKASI` otomatis dibatalkan setelah berganti hari; pesanan yang sudah diproses tidak ikut dibatalkan. Pasien menerima email pembatalan jika scheduler berjalan dan email tersedia.
 - Untuk ambil sendiri, pasien menerima email saat obat berstatus `SIAP_DIAMBIL`; pasien diminta datang setelah menerima pemberitahuan tersebut.
 - Pesanan antar hanya dapat mulai diproses setelah ongkir lunas. Jika belum dibayar setelah 30 menit, pesanan otomatis dibatalkan. Di dashboard petugas, label status dan tombol untuk `DIPROSES_DIRACIK` pada pesanan antar tertulis “Proses”. Pesanan yang belum diserahkan ke kurir dapat dibatalkan petugas; pesanan yang sudah dalam pengantaran tidak dapat dibatalkan dari dashboard.
 - Saat pesanan dibatalkan, tautan pembayaran dinonaktifkan dan batas bayar tidak lagi ditampilkan. Pasien diarahkan menghubungi apotek melalui WhatsApp; bila pembayaran sudah diterima, halaman lacak meminta pasien menghubungi apotek untuk informasi pengembalian dana.
@@ -66,9 +67,9 @@ Di localhost webhook Midtrans tidak bisa menjangkau komputer Anda, jadi status l
    powershell -ExecutionPolicy Bypass -File .\scripts\register-payment-maintenance.ps1
    ```
    Tugas berjalan saat akun Windows Anda login dan aplikasi Next.js aktif di `localhost:3000`.
-5. Pengingat dikirim sekitar 15 menit sebelum tenggat. Setelah 30 menit, sistem membatalkan transaksi yang belum dibayar melalui Midtrans, lalu membatalkan pesanan dan mengirim email pembatalan. Dashboard petugas juga memeriksa batas pembayaran setiap 30 detik selama halaman terbuka.
+5. Pengingat dikirim sekitar 15 menit sebelum tenggat. Setelah 30 menit, sistem membatalkan transaksi yang belum dibayar melalui Midtrans, lalu membatalkan pesanan dan mengirim email pembatalan. Dashboard petugas juga memeriksa pembayaran dan pesanan ambil di klinik yang kedaluwarsa setiap 30 detik selama halaman terbuka.
 
-Endpoint terautentikasi untuk scheduler: `POST /api/cron/payments`. Saat aplikasi dipindahkan ke Vercel, jadwalkan endpoint yang sama menggunakan Vercel Cron dan simpan `CRON_SECRET` di Environment Variables Vercel.
+Endpoint terautentikasi untuk scheduler: `POST /api/cron/payments`. Endpoint ini juga membatalkan pesanan ambil di klinik yang masih menunggu verifikasi sejak hari sebelumnya. Saat aplikasi dipindahkan ke Vercel, jadwalkan endpoint yang sama menggunakan Vercel Cron dan simpan `CRON_SECRET` di Environment Variables Vercel.
 
 ## Catatan keamanan
 

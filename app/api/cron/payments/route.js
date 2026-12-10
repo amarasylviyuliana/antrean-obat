@@ -6,7 +6,7 @@ import { getTransactionStatus, applyPaymentStatus } from '@/lib/midtrans';
 import { formatDateTime } from '@/lib/format';
 import { PAYMENT_REMINDER_MINUTES } from '@/lib/payments';
 import { sendOrderEmail } from '@/lib/mailer';
-import { expireUnpaidDeliveryOrders } from '@/lib/expire-unpaid-orders';
+import { expireOrders } from '@/lib/expire-orders';
 
 export const dynamic = 'force-dynamic';
 
@@ -90,11 +90,11 @@ export async function POST(req) {
       if (sent) remindersSent++;
     }
 
-    const { autoCancelled, cancellationEmailsSent } = await expireUnpaidDeliveryOrders();
+    const { autoCancelled, cancellationEmailsSent } = await expireOrders();
 
     return NextResponse.json({ ok: true, remindersSent, autoCancelled, cancellationEmailsSent });
   } catch (e) {
     console.error('[POST /api/cron/payments]', e);
-    return NextResponse.json({ error: 'Gagal memproses pengingat dan kedaluwarsa pembayaran.' }, { status: 500 });
+    return NextResponse.json({ error: 'Gagal memproses pengingat atau kedaluwarsa pesanan.' }, { status: 500 });
   }
 }
