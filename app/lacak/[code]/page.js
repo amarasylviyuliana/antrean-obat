@@ -27,10 +27,17 @@ export default function LacakDetail({ params }) {
   const [now, setNow] = useState(() => Date.now());
   const [copyMessage, setCopyMessage] = useState('');
   const [savedLocally, setSavedLocally] = useState(true);
+  const [referralUrl, setReferralUrl] = useState('');
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const url = new URL('/', window.location.origin);
+    url.searchParams.set('source', 'patient-share');
+    setReferralUrl(url.toString());
   }, []);
 
   const load = useCallback(
@@ -108,6 +115,9 @@ export default function LacakDetail({ params }) {
   const flow = flowFor(order.method);
   const cancelled = order.status === 'DIBATALKAN';
   const whatsappUrl = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(`Halo, saya ingin menanyakan pesanan ${order.orderCode}.`)}`;
+  const referralWhatsappUrl = referralUrl
+    ? `https://wa.me/?text=${encodeURIComponent(`Saya menggunakan AntreObat untuk memesan obat tanpa menunggu. Bagikan juga ke keluarga yang membutuhkan: ${referralUrl}`)}`
+    : '';
   const idx = flow.indexOf(order.status);
   const needPay = order.method === 'DELIVERY' && order.paymentStatus !== 'PAID' && !cancelled;
   const eta = order.method === 'DELIVERY' && order.status === 'DISERAHKAN_KURIR'
@@ -292,6 +302,26 @@ export default function LacakDetail({ params }) {
           </ol>
         )}
       </section>
+
+      {!cancelled && (
+        <section className="surface-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">Ajak keluarga menggunakan AntreObat</h2>
+            <p className="mt-1 max-w-2xl text-sm text-slate-600">
+              Bagikan tautan umum AntreObat lewat WhatsApp. Tautan ini tidak menyertakan kode atau detail pesanan Anda.
+            </p>
+          </div>
+          <a
+            className={`btn-primary shrink-0 text-center ${referralWhatsappUrl ? '' : 'pointer-events-none opacity-50'}`}
+            href={referralWhatsappUrl || undefined}
+            target="_blank"
+            rel="noreferrer"
+            aria-disabled={!referralWhatsappUrl}
+          >
+            Bagikan ke keluarga
+          </a>
+        </section>
+      )}
     </div>
   );
 }

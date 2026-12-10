@@ -33,17 +33,11 @@ export default function Petugas() {
   const [busyCode, setBusyCode] = useState('');
   const [cancelTarget, setCancelTarget] = useState(null);
   const [cancelReason, setCancelReason] = useState('');
-  const [clinicShareUrl, setClinicShareUrl] = useState('');
   const totalCount = Object.entries(counts).reduce(
     (sum, [status, count]) => sum + (status === 'DIBATALKAN' ? 0 : count),
     0
   );
   const readyCount = (counts.SIAP_DIAMBIL || 0) + (counts.DISERAHKAN_KURIR || 0);
-  useEffect(() => {
-    const url = new URL('/', window.location.origin);
-    url.searchParams.set('source', 'clinic');
-    setClinicShareUrl(url.toString());
-  }, []);
 
   useEffect(() => {
     fetch('/api/auth/me', { cache: 'no-store' })
@@ -178,30 +172,6 @@ export default function Petugas() {
           <button className="btn-ghost" onClick={logout}>Keluar</button>
         </div>
       </div>
-
-      <section className="surface-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">Demo distribusi klinik</p>
-          <h2 className="mt-1 text-lg font-bold text-slate-900">Kirim tautan pemesanan ke pasien</h2>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600">
-            Siapkan pesan WhatsApp berisi tautan umum AntreObat. Petugas dapat memilih pasien di WhatsApp; pesan ini tidak menyertakan data resep atau pesanan.
-          </p>
-          <p className="mt-2 break-all text-xs text-slate-500">
-            Tautan demo: {clinicShareUrl || 'Menyiapkan tautan...'}
-          </p>
-        </div>
-        <a
-          className={`btn-primary shrink-0 text-center ${clinicShareUrl ? '' : 'pointer-events-none opacity-50'}`}
-          href={clinicShareUrl
-            ? `https://wa.me/?text=${encodeURIComponent(`Selamat, konsultasi Anda telah selesai. Untuk pengambilan obat tanpa menunggu di klinik, silakan buka AntreObat: ${clinicShareUrl}`)}`
-            : undefined}
-          target="_blank"
-          rel="noreferrer"
-          aria-disabled={!clinicShareUrl}
-        >
-          Siapkan pesan WhatsApp
-        </a>
-      </section>
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {[
