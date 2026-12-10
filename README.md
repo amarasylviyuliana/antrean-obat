@@ -23,6 +23,8 @@ Layanan obat mandiri (ambil nanti / diantar) untuk klinik. Next.js 14 + Tailwind
 | `/petugas` | Dashboard farmasi (login default: `admin` / `admin123`, ganti segera); daftar pesanan dipaginasi 10 pesanan per halaman, dapat dicari berdasarkan kode, antrean/RM, nama pasien, atau nomor HP |
 | `/kurir` | Daftar tugas antar: kurir dapat mengklaim tugas dan melihat pesanan yang diklaim dari browser yang sama |
 
+Di dashboard `/petugas`, bagian “Demo distribusi klinik” menyiapkan pesan WhatsApp dengan tautan umum pemesanan bertanda `source=clinic`. Pesan tidak memuat data pasien atau resep. Parameter sumber ini hanya untuk demo dan belum dicatat sebagai analitik.
+
 ## Alur status
 
 - Ambil sendiri: `MENUNGGU_VERIFIKASI` > `DIPROSES_DIRACIK` > `SIAP_DIAMBIL` > `SELESAI`
