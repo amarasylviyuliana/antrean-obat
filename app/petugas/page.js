@@ -193,7 +193,7 @@ export default function Petugas() {
         <a
           className={`btn-primary shrink-0 text-center ${clinicShareUrl ? '' : 'pointer-events-none opacity-50'}`}
           href={clinicShareUrl
-            ? `https://wa.me/?text=${encodeURIComponent(`Selamat, konsultasi Anda telah selesai. Untuk memesan obat tanpa menunggu di klinik, silakan buka AntreObat: ${clinicShareUrl}`)}`
+            ? `https://wa.me/?text=${encodeURIComponent(`Selamat, konsultasi Anda telah selesai. Untuk pengambilan obat tanpa menunggu di klinik, silakan buka AntreObat: ${clinicShareUrl}`)}`
             : undefined}
           target="_blank"
           rel="noreferrer"
