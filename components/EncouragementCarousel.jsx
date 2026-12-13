@@ -15,6 +15,19 @@ const messages = [
   'Semoga sakit yang kamu rasakan segera berlalu dan digantikan hari-hari yang lebih ringan. Pelan-pelan saja, rawat dirimu dengan sabar, dan lekas sembuh.',
 ];
 
+const backgroundColors = [
+  'from-teal-100 via-emerald-50 to-emerald-100',
+  'from-cyan-100 via-teal-50 to-sky-100',
+  'from-emerald-100 via-green-50 to-lime-100',
+  'from-sky-100 via-cyan-50 to-teal-100',
+  'from-green-100 via-emerald-50 to-teal-100',
+  'from-teal-50 via-cyan-100 to-emerald-100',
+  'from-lime-100 via-green-50 to-emerald-100',
+  'from-cyan-100 via-sky-50 to-emerald-100',
+  'from-emerald-50 via-teal-100 to-cyan-100',
+  'from-green-100 via-teal-50 to-emerald-100',
+];
+
 export default function EncouragementCarousel() {
   const [activeMessage, setActiveMessage] = useState(0);
 
@@ -29,7 +42,7 @@ export default function EncouragementCarousel() {
   return (
     <section
       aria-label="Kata-kata penyemangat"
-      className="relative isolate overflow-hidden rounded-[1.75rem] border border-teal-200/80 bg-gradient-to-br from-teal-100 via-emerald-50 to-emerald-100 px-6 py-7 shadow-lg shadow-teal-950/[0.04] sm:px-9 sm:py-8"
+      className={`relative isolate overflow-hidden rounded-[1.75rem] border border-teal-200/80 bg-gradient-to-br ${backgroundColors[activeMessage]} px-6 py-7 shadow-lg shadow-teal-950/[0.04] sm:px-9 sm:py-8`}
     >
       <div className="pointer-events-none absolute -right-10 -top-14 -z-10 size-48 rounded-full border-[24px] border-teal-700/[0.04]" aria-hidden />
       <div className="pointer-events-none absolute -bottom-16 right-20 -z-10 size-36 rounded-full bg-emerald-300/20 blur-2xl" aria-hidden />
