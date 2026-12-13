@@ -21,7 +21,7 @@ export default function EncouragementCarousel() {
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActiveMessage((current) => (current + 1) % messages.length);
-    }, 8000);
+    }, 10000);
 
     return () => window.clearInterval(timer);
   }, [activeMessage]);
@@ -53,29 +53,6 @@ export default function EncouragementCarousel() {
           >
             “{messages[activeMessage]}”
           </p>
-
-          <div className="mt-5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-1.5" aria-label={`Pesan ${activeMessage + 1} dari ${messages.length}`}>
-              {messages.map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`Tampilkan pesan ${index + 1}`}
-                  aria-current={index === activeMessage ? 'true' : undefined}
-                  onClick={() => setActiveMessage(index)}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 ${
-                    index === activeMessage ? 'w-6 bg-teal-700' : 'w-1.5 bg-teal-700/20 hover:bg-teal-700/40'
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-[11px] font-medium text-teal-800/70">
-              {String(activeMessage + 1).padStart(2, '0')} / {messages.length}
-            </span>
-          </div>
-          <div className="mt-3 h-0.5 overflow-hidden rounded-full bg-teal-900/[0.06]" aria-hidden>
-            <div key={activeMessage} className="encouragement-progress h-full rounded-full bg-teal-600/60" />
-          </div>
         </div>
       </div>
     </section>

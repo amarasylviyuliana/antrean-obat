@@ -58,26 +58,12 @@ body {
   }
 }
 
-@keyframes encouragement-progress {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
 .encouragement-message {
   animation: encouragement-enter 400ms ease-out both;
 }
 
-.encouragement-progress {
-  animation: encouragement-progress 8s linear both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .encouragement-message,
-  .encouragement-progress {
+  .encouragement-message {
     animation: none;
   }
 }
