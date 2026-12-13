@@ -29,7 +29,7 @@ export default function EncouragementCarousel() {
   return (
     <section
       aria-label="Kata-kata penyemangat"
-      className="relative isolate overflow-hidden rounded-[1.75rem] border border-teal-100/80 bg-gradient-to-br from-white via-teal-50/80 to-emerald-100/70 px-6 py-7 shadow-lg shadow-teal-950/[0.04] sm:px-9 sm:py-8"
+      className="relative isolate overflow-hidden rounded-[1.75rem] border border-teal-200/80 bg-gradient-to-br from-teal-100 via-emerald-50 to-emerald-100 px-6 py-7 shadow-lg shadow-teal-950/[0.04] sm:px-9 sm:py-8"
     >
       <div className="pointer-events-none absolute -right-10 -top-14 -z-10 size-48 rounded-full border-[24px] border-teal-700/[0.04]" aria-hidden />
       <div className="pointer-events-none absolute -bottom-16 right-20 -z-10 size-36 rounded-full bg-emerald-300/20 blur-2xl" aria-hidden />
