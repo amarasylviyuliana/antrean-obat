@@ -1,5 +1,6 @@
 import OrderForm from '@/components/OrderForm';
 import OrderRecovery from '@/components/OrderRecovery';
+import EncouragementCarousel from '@/components/EncouragementCarousel';
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <EncouragementCarousel />
       <OrderRecovery />
       <OrderForm />
     </div>

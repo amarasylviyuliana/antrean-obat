@@ -46,3 +46,38 @@ body {
 .section-title {
   @apply text-base font-bold tracking-tight text-slate-900;
 }
+
+@keyframes encouragement-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes encouragement-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.encouragement-message {
+  animation: encouragement-enter 400ms ease-out both;
+}
+
+.encouragement-progress {
+  animation: encouragement-progress 8s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .encouragement-message,
+  .encouragement-progress {
+    animation: none;
+  }
+}
